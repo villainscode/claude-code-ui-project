@@ -19,6 +19,7 @@ export interface ComponentVariant {
 }
 
 export const componentsData: ComponentData[] = [
+  // BUTTONS CATEGORY
   {
     id: "button",
     name: "Button",
@@ -26,79 +27,20 @@ export const componentsData: ComponentData[] = [
     description: "Interactive button components with various styles and states",
     variants: [
       {
-        id: "primary",
-        name: "Primary Button",
-        description: "Main call-to-action button",
+        id: "variants",
+        name: "Button Variants",
+        description: "Different button styles",
         code: {
-          html: `<button class="btn-primary">
-  Primary Button
-</button>`,
-          css: `.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 16px;
-  background-color: #0064FF;
-  color: white;
-  font-weight: 600;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-primary:hover {
-  background-color: #0055DD;
-}
-
-.btn-primary:active {
-  background-color: #0047BB;
-}`,
           react: `import Button from "@/components/ui/Button";
 
 export default function Example() {
   return (
-    <Button variant="primary">
-      Primary Button
-    </Button>
-  );
-}`,
-        },
-      },
-      {
-        id: "secondary",
-        name: "Secondary Button",
-        description: "Secondary action button",
-        code: {
-          html: `<button class="btn-secondary">
-  Secondary Button
-</button>`,
-          css: `.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 16px;
-  background-color: #F2F4F6;
-  color: #191919;
-  font-weight: 600;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-secondary:hover {
-  background-color: #E5E8EB;
-}`,
-          react: `import Button from "@/components/ui/Button";
-
-export default function Example() {
-  return (
-    <Button variant="secondary">
-      Secondary Button
-    </Button>
+    <div className="flex gap-3">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button>
+    </div>
   );
 }`,
         },
@@ -108,103 +50,23 @@ export default function Example() {
         name: "Button Sizes",
         description: "Different button sizes",
         code: {
-          html: `<button class="btn-sm">Small</button>
-<button class="btn-md">Medium</button>
-<button class="btn-lg">Large</button>`,
-          css: `.btn-sm {
-  height: 32px;
-  padding: 0 12px;
-  font-size: 14px;
-}
-
-.btn-md {
-  height: 40px;
-  padding: 0 16px;
-  font-size: 16px;
-}
-
-.btn-lg {
-  height: 48px;
-  padding: 0 24px;
-  font-size: 18px;
-}`,
           react: `import Button from "@/components/ui/Button";
 
 export default function Example() {
   return (
-    <>
+    <div className="flex items-center gap-3">
       <Button size="sm">Small</Button>
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
-    </>
+    </div>
   );
 }`,
         },
       },
     ],
   },
-  {
-    id: "card",
-    name: "Card",
-    category: "cards",
-    description: "Container components for grouping related content",
-    variants: [
-      {
-        id: "basic",
-        name: "Basic Card",
-        description: "Simple card with content",
-        code: {
-          html: `<div class="card">
-  <div class="card-header">
-    <h3 class="card-title">Card Title</h3>
-    <p class="card-description">Card description</p>
-  </div>
-  <div class="card-content">
-    <p>Card content goes here.</p>
-  </div>
-</div>`,
-          css: `.card {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
 
-.card-header {
-  margin-bottom: 16px;
-}
-
-.card-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #191919;
-  margin: 0;
-}
-
-.card-description {
-  font-size: 14px;
-  color: #6B7684;
-  margin: 4px 0 0 0;
-}`,
-          react: `import Card, { CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
-
-export default function Example() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Card Title</CardTitle>
-        <CardDescription>Card description</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p>Card content goes here.</p>
-      </CardContent>
-    </Card>
-  );
-}`,
-        },
-      },
-    ],
-  },
+  // INPUTS CATEGORY
   {
     id: "input",
     name: "Input",
@@ -216,56 +78,164 @@ export default function Example() {
         name: "Basic Input",
         description: "Standard text input field",
         code: {
-          html: `<div class="input-wrapper">
-  <label class="input-label">Email</label>
-  <input
-    type="email"
-    class="input-field"
-    placeholder="name@example.com"
-  />
-</div>`,
-          css: `.input-wrapper {
-  width: 100%;
-}
-
-.input-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #333D4B;
-}
-
-.input-field {
-  width: 100%;
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid #E5E8EB;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: all 0.2s;
-}
-
-.input-field:focus {
-  outline: none;
-  border-color: #0064FF;
-  box-shadow: 0 0 0 4px rgba(0, 100, 255, 0.1);
-}`,
           react: `import Input from "@/components/ui/Input";
 
 export default function Example() {
   return (
-    <Input
-      label="Email"
-      type="email"
-      placeholder="name@example.com"
-    />
+    <div className="max-w-md space-y-4">
+      <Input label="Email" type="email" placeholder="name@example.com" />
+      <Input label="Password" type="password" placeholder="••••••••" />
+      <Input label="With Helper" helperText="This is a helper text" />
+      <Input label="Error State" error="This field is required" />
+    </div>
   );
 }`,
         },
       },
     ],
   },
+  {
+    id: "checkbox",
+    name: "Checkbox",
+    category: "inputs",
+    description: "Checkbox for multiple selections",
+    variants: [
+      {
+        id: "basic",
+        name: "Checkbox Examples",
+        code: {
+          react: `import Checkbox from "@/components/ui/Checkbox";
+
+export default function Example() {
+  return (
+    <div className="space-y-3">
+      <Checkbox label="Accept terms and conditions" />
+      <Checkbox label="Subscribe to newsletter" />
+      <Checkbox label="Enable notifications" defaultChecked />
+      <Checkbox label="Disabled option" disabled />
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "radio",
+    name: "Radio",
+    category: "inputs",
+    description: "Radio buttons for single selection",
+    variants: [
+      {
+        id: "basic",
+        name: "Radio Examples",
+        code: {
+          react: `import Radio from "@/components/ui/Radio";
+
+export default function Example() {
+  return (
+    <div className="space-y-3">
+      <Radio name="plan" label="Free Plan" value="free" />
+      <Radio name="plan" label="Pro Plan" value="pro" defaultChecked />
+      <Radio name="plan" label="Enterprise Plan" value="enterprise" />
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "toggle",
+    name: "Toggle",
+    category: "inputs",
+    description: "Toggle switch for on/off states",
+    variants: [
+      {
+        id: "basic",
+        name: "Toggle Examples",
+        code: {
+          react: `import Toggle from "@/components/ui/Toggle";
+
+export default function Example() {
+  return (
+    <div className="space-y-4">
+      <Toggle label="Enable notifications" />
+      <Toggle label="Dark mode" size="lg" />
+      <Toggle label="Small toggle" size="sm" />
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "dropdown",
+    name: "Dropdown",
+    category: "inputs",
+    description: "Dropdown menu for selecting options",
+    variants: [
+      {
+        id: "basic",
+        name: "Dropdown Menu",
+        code: {
+          react: `import Dropdown, { DropdownItem, DropdownDivider } from "@/components/ui/Dropdown";
+import Button from "@/components/ui/Button";
+
+export default function Example() {
+  return (
+    <Dropdown trigger={<Button>Open Menu</Button>}>
+      <DropdownItem>Profile</DropdownItem>
+      <DropdownItem>Settings</DropdownItem>
+      <DropdownDivider />
+      <DropdownItem>Logout</DropdownItem>
+    </Dropdown>
+  );
+}`,
+        },
+      },
+    ],
+  },
+
+  // CARDS CATEGORY
+  {
+    id: "card",
+    name: "Card",
+    category: "cards",
+    description: "Container components for grouping related content",
+    variants: [
+      {
+        id: "basic",
+        name: "Basic Card",
+        description: "Simple card with content",
+        code: {
+          react: `import Card, { CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
+
+export default function Example() {
+  return (
+    <Card hover>
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card description goes here</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-toss-gray-600">This is the card content area.</p>
+      </CardContent>
+      <CardFooter>
+        <Button size="sm" variant="secondary">Cancel</Button>
+        <Button size="sm">Confirm</Button>
+      </CardFooter>
+    </Card>
+  );
+}`,
+        },
+      },
+    ],
+  },
+
+  // MODALS CATEGORY
   {
     id: "modal",
     name: "Modal",
@@ -286,10 +256,7 @@ export default function Example() {
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>
-        Open Modal
-      </Button>
-
+      <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <ModalHeader onClose={() => setIsOpen(false)}>
           <ModalTitle>Modal Title</ModalTitle>
@@ -298,12 +265,8 @@ export default function Example() {
           <p>Modal content goes here.</p>
         </ModalBody>
         <ModalFooter>
-          <Button variant="secondary" onClick={() => setIsOpen(false)}>
-            Cancel
-          </Button>
-          <Button onClick={() => setIsOpen(false)}>
-            Confirm
-          </Button>
+          <Button variant="secondary" onClick={() => setIsOpen(false)}>Cancel</Button>
+          <Button onClick={() => setIsOpen(false)}>Confirm</Button>
         </ModalFooter>
       </Modal>
     </>
@@ -313,6 +276,8 @@ export default function Example() {
       },
     ],
   },
+
+  // NAVIGATION CATEGORY
   {
     id: "tabs",
     name: "Tabs",
@@ -322,7 +287,6 @@ export default function Example() {
       {
         id: "basic",
         name: "Basic Tabs",
-        description: "Simple tabbed interface",
         code: {
           react: `import Tabs, { TabsList, TabsTrigger, TabsContent } from "@/components/ui/Tabs";
 
@@ -334,16 +298,229 @@ export default function Example() {
         <TabsTrigger value="tab2">Tab 2</TabsTrigger>
         <TabsTrigger value="tab3">Tab 3</TabsTrigger>
       </TabsList>
-      <TabsContent value="tab1">
-        Content for Tab 1
-      </TabsContent>
-      <TabsContent value="tab2">
-        Content for Tab 2
-      </TabsContent>
-      <TabsContent value="tab3">
-        Content for Tab 3
-      </TabsContent>
+      <TabsContent value="tab1">Content 1</TabsContent>
+      <TabsContent value="tab2">Content 2</TabsContent>
+      <TabsContent value="tab3">Content 3</TabsContent>
     </Tabs>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "breadcrumb",
+    name: "Breadcrumb",
+    category: "navigation",
+    description: "Navigation path indicator",
+    variants: [
+      {
+        id: "basic",
+        name: "Breadcrumb Navigation",
+        code: {
+          react: `import Breadcrumb, { BreadcrumbItem, BreadcrumbSeparator } from "@/components/ui/Breadcrumb";
+
+export default function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbItem href="/">Home</BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem href="/components">Components</BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem isCurrentPage>Breadcrumb</BreadcrumbItem>
+    </Breadcrumb>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "pagination",
+    name: "Pagination",
+    category: "navigation",
+    description: "Page navigation controls",
+    variants: [
+      {
+        id: "basic",
+        name: "Pagination Controls",
+        code: {
+          react: `import { useState } from "react";
+import Pagination from "@/components/ui/Pagination";
+
+export default function Example() {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  return (
+    <Pagination
+      currentPage={currentPage}
+      totalPages={10}
+      onPageChange={setCurrentPage}
+    />
+  );
+}`,
+        },
+      },
+    ],
+  },
+
+  // FEEDBACK CATEGORY
+  {
+    id: "alert",
+    name: "Alert",
+    category: "feedback",
+    description: "Alert messages for user feedback",
+    variants: [
+      {
+        id: "variants",
+        name: "Alert Variants",
+        code: {
+          react: `import Alert from "@/components/ui/Alert";
+
+export default function Example() {
+  return (
+    <div className="space-y-4">
+      <Alert variant="info" title="Info Alert">
+        This is an informational message.
+      </Alert>
+      <Alert variant="success" title="Success">
+        Operation completed successfully!
+      </Alert>
+      <Alert variant="warning" title="Warning">
+        Please review this information.
+      </Alert>
+      <Alert variant="error" title="Error">
+        An error has occurred.
+      </Alert>
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "badge",
+    name: "Badge",
+    category: "feedback",
+    description: "Small status indicators",
+    variants: [
+      {
+        id: "variants",
+        name: "Badge Variants",
+        code: {
+          react: `import Badge from "@/components/ui/Badge";
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Badge>Default</Badge>
+      <Badge variant="success">Success</Badge>
+      <Badge variant="warning">Warning</Badge>
+      <Badge variant="error">Error</Badge>
+      <Badge variant="info">Info</Badge>
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "progress",
+    name: "Progress Bar",
+    category: "feedback",
+    description: "Progress indicators",
+    variants: [
+      {
+        id: "basic",
+        name: "Progress Bar Examples",
+        code: {
+          react: `import ProgressBar from "@/components/ui/ProgressBar";
+
+export default function Example() {
+  return (
+    <div className="space-y-6">
+      <ProgressBar value={30} showLabel />
+      <ProgressBar value={60} variant="success" />
+      <ProgressBar value={80} variant="warning" />
+      <ProgressBar value={100} variant="error" />
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+  {
+    id: "tooltip",
+    name: "Tooltip",
+    category: "feedback",
+    description: "Contextual information on hover",
+    variants: [
+      {
+        id: "basic",
+        name: "Tooltip Examples",
+        code: {
+          react: `import Tooltip from "@/components/ui/Tooltip";
+import Button from "@/components/ui/Button";
+
+export default function Example() {
+  return (
+    <div className="flex gap-4">
+      <Tooltip content="Top tooltip" position="top">
+        <Button>Top</Button>
+      </Tooltip>
+      <Tooltip content="Right tooltip" position="right">
+        <Button>Right</Button>
+      </Tooltip>
+      <Tooltip content="Bottom tooltip" position="bottom">
+        <Button>Bottom</Button>
+      </Tooltip>
+      <Tooltip content="Left tooltip" position="left">
+        <Button>Left</Button>
+      </Tooltip>
+    </div>
+  );
+}`,
+        },
+      },
+    ],
+  },
+
+  // LAYOUT CATEGORY
+  {
+    id: "accordion",
+    name: "Accordion",
+    category: "layout",
+    description: "Collapsible content panels",
+    variants: [
+      {
+        id: "basic",
+        name: "Accordion Example",
+        code: {
+          react: `import Accordion, { AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/Accordion";
+
+export default function Example() {
+  return (
+    <Accordion type="single" defaultValue="item-1">
+      <AccordionItem value="item-1">
+        <AccordionTrigger value="item-1">
+          What is UIXBase?
+        </AccordionTrigger>
+        <AccordionContent value="item-1">
+          UIXBase is a universal UI component library platform.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="item-2">
+        <AccordionTrigger value="item-2">
+          How to use components?
+        </AccordionTrigger>
+        <AccordionContent value="item-2">
+          Simply copy the code and paste it into your project.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }`,
         },
